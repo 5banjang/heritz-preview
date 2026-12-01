@@ -1,4 +1,4 @@
-import { renderAbout, mountAbout } from './about.mjs';
+import { renderAbout, mountAbout } from './about.mjs?v=languages-20261201';
 import { mountRentalScene } from './rental-scene.mjs';
 import { mountRentalDrag } from './rental-drag.mjs';
 import { mountHomeScroll } from './home-scroll.mjs?v=manual-gallery-20261116';
