@@ -41,6 +41,10 @@
 .store-booking-button span:first-child{font:900 22px/1 Arial,sans-serif;color:#fff}
 .store-booking-button span:last-child{margin-left:auto;font-size:20px}
 .store-booking-button:hover{background:#02b351}
+.store-kakao-button{margin-top:12px;background:#fee500;color:#191919}
+.store-booking-button.store-kakao-button span{color:inherit}
+.store-kakao-button:hover{background:#f2d900}
+.store-channel-logo{width:24px;height:24px;flex-shrink:0}
 .store-editorial .store-booking-button:focus-visible{outline-color:#111}
 .store-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0}
 .store-details>div{padding:28px 0;border-top:1px solid var(--store-line);font-size:14px;line-height:1.9}
