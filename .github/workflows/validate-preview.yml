@@ -25,6 +25,8 @@ jobs:
           node --input-type=module --check < app.js
           node --input-type=module --check < design-data.js
           node --input-type=module --check < archive-data.js
+      - name: Verify GA4 contact event tracking
+        run: node --test tests/analytics-events.test.mjs
       - name: Validate tailoring integration
         run: node --test tests/tailoring.test.mjs
       - name: Validate page metadata, static content and local assets
