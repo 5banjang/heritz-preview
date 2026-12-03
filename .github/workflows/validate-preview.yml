@@ -52,6 +52,12 @@ jobs:
               assert.ok(fs.existsSync(resolved), page + ': missing local file ' + url + ' -> ' + resolved);
             }
           }
+          for (const page of ["index.html","archive/index.html","event/index.html","store/index.html","tailoring/index.html"]) {
+            const html = fs.readFileSync(page, 'utf8');
+            assert.equal((html.match(/googletagmanager\.com\/gtag\/js\?id=G-6HQ8J8MHW3/g) || []).length, 1, page + ': exactly one GA4 loader required');
+            assert.equal((html.match(/gtag\('config', 'G-6HQ8J8MHW3'\)/g) || []).length, 1, page + ': exactly one GA4 config required');
+            assert.ok(!html.includes('googletagmanager.com/gtm.js?id=G-6HQ8J8MHW3'), page + ': do not load GTM with a GA4 ID');
+          }
           const home = fs.readFileSync('index.html', 'utf8');
           assert.match(home, /<h1 id="hero-title">Crafted for your moment<\/h1>/, 'main page should be statically readable before JavaScript');
           assert.match(home, /HERITZ MOMENTS/, 'main page customer gallery text missing');
