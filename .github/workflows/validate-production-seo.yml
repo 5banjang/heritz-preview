@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify GA4 contact event tracking
+        run: node --test tests/analytics-events.test.mjs
       - name: Verify tailoring integration
         run: node --test tests/tailoring.test.mjs
       - name: Verify production metadata without affecting preview
