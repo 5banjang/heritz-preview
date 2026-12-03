@@ -1,0 +1,54 @@
+@font-face{font-family:HeritzPretendard;src:url('../tailoring/assets/fonts/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+.video-opening{position:relative;z-index:6;isolation:isolate;font-family:HeritzPretendard,Arial,sans-serif;color:#fff;background:#111;font-synthesis:none}
+body{margin:0;min-width:320px}
+:where(.video-opening) a{color:inherit;text-decoration:none}
+:where(.video-opening) button{font:inherit;color:inherit;cursor:pointer}
+.video-opening button,.video-opening a{-webkit-tap-highlight-color:transparent}
+.video-opening button:focus-visible,.video-opening a:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+[hidden]{display:none!important}
+.skip-link{position:fixed;top:12px;left:12px;z-index:10;transform:translateY(-200%);padding:14px;background:#fff;color:#111}
+.skip-link:focus{transform:none}
+.film-background{position:absolute;inset:0;z-index:-1;background:#151515}
+.film-background video{width:100%;height:100%;object-fit:cover;object-position:center}
+.film-background:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0007 0%,#0001 30%,#0000 50%,#0007 100%)}
+.preview-site-header{position:fixed;inset:0 0 auto;z-index:10;color:#fff;background:transparent;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px;padding:38px 3.2vw 26px;text-shadow:0 1px 12px #0008}
+.preview-site-header.is-light{color:#000000;text-shadow:none}
+.preview-desktop-nav{display:flex;align-items:center;gap:24px;font-size:14px;font-weight:600}
+.preview-desktop-nav a,.booking-link{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.preview-brand{font:600 clamp(28px,2.5vw,46px)/1 ivybodoni,Georgia,serif;letter-spacing:-.035em;white-space:nowrap}
+.header-actions{justify-self:end;display:flex;align-items:center;gap:22px;font-size:14px}
+.menu-toggle{width:44px;height:44px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;border:0;background:transparent}
+.menu-toggle span{height:1px;width:23px;background:currentColor}
+.notice{position:absolute;top:112px;right:3.2vw;z-index:2;display:flex;align-items:center;width:312px;max-width:calc(100% - 48px);min-height:40px;border-radius:8px;background:#f2f2f2d9;color:#111;backdrop-filter:blur(14px)}
+.notice-link{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 0 8px 14px;font-size:10px;line-height:1.5}
+.notice-copy{word-break:keep-all}
+.notice-close{align-self:stretch;flex:0 0 44px;border:0;background:transparent;font-size:23px;font-weight:300}
+.preview-hero{min-height:650px;min-height:max(650px,100svh);display:flex;justify-content:center;align-items:flex-end;padding:220px 24px 70px;text-align:center}
+.preview-hero-copy h1{font:600 clamp(24px,2vw,34px)/1.2 ivybodoni,Georgia,serif;letter-spacing:-.015em;margin:0;text-shadow:0 2px 18px #0008}
+.preview-hero-copy p{font-size:16px;line-height:1.6;font-weight:500;margin:16px 0 30px;text-shadow:0 2px 12px #000}
+.preview-hero-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:120px;padding:12px 26px;background:#ededede6;border-radius:100px;color:#111;font-size:15px}
+.preview-hero-button:hover{background:#fff}
+.preview-hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.preview-hero-button-outline,.preview-hero-button-outline:hover{border:1px solid #ffffff;background:transparent;color:#ffffff}
+.editorial-home .booking{background:linear-gradient(#0009,#0009),url('./booking-rack.jpg') 65% 15%/cover no-repeat;color:#ffffff}
+.editorial-home .booking .section-description{color:#ffffff}
+.editorial-home .booking-links a{border-color:#ffffff}
+.editorial-home .booking-links a:hover{background:#ffffff;color:#111}
+.playback-controls{position:absolute;right:3.2vw;bottom:22px;z-index:2;display:flex;align-items:center;gap:12px}
+.motion-toggle{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 12px;border:1px solid #ffffff50;border-radius:30px;background:#0004;font-size:12px}
+.motion-toggle span:first-child{font-size:16px}
+.video-status{font-size:13px;background:#111;padding:8px}
+.video-opening dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(480px,100%);max-width:100%;height:100%;max-height:100%;border:0;background:#f7f6f5;color:#111;padding:32px}
+.video-opening dialog::backdrop{background:#0006;backdrop-filter:blur(5px)}
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.menu-head h2{font:600 26px/1.2 ivybodoni,Georgia,serif;margin:0}
+.menu-close{width:44px;height:44px;border:0;background:transparent;font-size:30px}
+.video-opening dialog nav{display:flex;flex-direction:column;margin:50px 0 36px}
+.video-opening dialog nav a{padding:16px 0;border-bottom:1px solid #ddd;font:400 29px/1.3 ivybodoni,Georgia,serif}
+.menu-contact{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+@media(max-width:1100px){.preview-desktop-nav{gap:14px;font-size:12px}.header-actions{gap:12px;font-size:12px}.preview-site-header{gap:16px}.preview-brand{font-size:32px}}
+@media(max-width:850px){.preview-site-header{grid-template-columns:1fr auto;padding:30px 24px 18px;gap:12px}.preview-desktop-nav{display:none}.preview-brand{font-size:31px}.booking-link{display:none}.notice{top:92px;right:24px;width:280px}.preview-hero{padding-bottom:90px}.preview-hero-copy h1{font-size:28px;max-width:350px}.preview-hero-copy p{font-size:14px;margin:14px 0 26px}.playback-controls{right:20px;bottom:20px}.notice-link{font-size:10px;gap:10px;padding-left:14px}}
+@media(max-width:374px){.preview-brand{font-size:26px}.notice-link{gap:8px;font-size:10px}.preview-hero-copy h1{font-size:25px}}
+
+.video-visible .floating-contact,.video-visible .chapter-rail{visibility:hidden;pointer-events:none}
