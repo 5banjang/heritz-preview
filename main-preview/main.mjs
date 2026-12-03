@@ -13,17 +13,29 @@ export function mountPreview(root = document) {
   const menu = root.querySelector('#preview-menu-dialog');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = motion.matches;
+  let blocked = false;
   let index = 0;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.autoplay = true;
 
+  function updateControl() {
+    const stopped = paused || blocked;
+    toggle.setAttribute('aria-pressed', String(stopped));
+    toggle.setAttribute('aria-label', stopped ? '배경 영상과 소식 자동 재생 시작' : '배경 영상과 소식 자동 재생 일시정지');
+    toggle.querySelector('.motion-label').textContent = stopped ? '재생' : '일시정지';
+    toggle.querySelector('[aria-hidden]').textContent = stopped ? '▷' : 'Ⅱ';
+  }
   function sync() {
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.setAttribute('aria-label', paused ? '배경 영상과 소식 자동 재생 시작' : '배경 영상과 소식 자동 재생 일시정지');
-    toggle.querySelector('.motion-label').textContent = paused ? '재생' : '일시정지';
-    toggle.querySelector('[aria-hidden]').textContent = paused ? '▷' : 'Ⅱ';
+    updateControl();
     if (paused || root.hidden || menu.open) video.pause();
     else video.play().catch(() => {
-      paused = true;
-      sync();
+      // A browser autoplay rejection is not a user pause; retry when ready or touched.
+      if (!paused && !root.hidden && !menu.open && video.paused) {
+        blocked = true;
+        updateControl();
+      }
     });
   }
   const timer = setInterval(() => {
@@ -39,7 +51,7 @@ export function mountPreview(root = document) {
       link.removeAttribute('rel');
     }
   }, 5000);
-  toggle.addEventListener('click', () => { paused = !paused; sync(); });
+  toggle.addEventListener('click', () => { paused = blocked ? false : !paused; blocked = false; sync(); });
   notice.querySelector('button').addEventListener('click', () => {
     notice.hidden = true;
     clearInterval(timer);
@@ -49,6 +61,9 @@ export function mountPreview(root = document) {
   root.querySelector('.menu-close').addEventListener('click', () => menu.close());
   menu.addEventListener('close', sync);
   root.addEventListener('visibilitychange', sync);
+  root.addEventListener('pointerdown', () => { if (blocked && !paused) sync(); }, {passive:true});
+  video.addEventListener('canplay', sync);
+  video.addEventListener('playing', () => { blocked = false; updateControl(); });
   motion.addEventListener('change', () => { paused = motion.matches; sync(); });
   video.addEventListener('error', () => { root.querySelector('.video-status').hidden = false; });
   video.querySelector('source:last-of-type').addEventListener('error', () => { root.querySelector('.video-status').hidden = false; });
