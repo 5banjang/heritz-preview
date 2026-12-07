@@ -8,11 +8,13 @@
     image.replaceWith(frame);
     frame.append(image);
   });
-  const slides = [...document.querySelectorAll('.suit-grid figure')].map(figure => ({
-    src: figure.querySelector('img').src,
-    alt: figure.querySelector('img').alt.replace(' 상세 보기', ' 착용 화보'),
-    title: figure.querySelector('strong').textContent
-  }));
+  const slides = [
+    {title: 'BLACK TUXEDO', alt: '블랙 턱시도를 입고 신부와 손을 잡은 웨딩 화보', position: '42% center'},
+    {title: 'GREY SUIT', alt: '그레이 베스트 수트를 입고 신부와 마주 보는 웨딩 화보', position: '67% center'},
+    {title: 'BLUE SUIT', alt: '블루 수트를 입고 신부와 의자에 앉은 웨딩 화보', position: '56% center'},
+    {title: 'IVORY SUIT', alt: '아이보리 수트를 입고 신부와 손을 잡은 웨딩 화보', position: '43% center'},
+    {title: 'BROWN SUIT', alt: '브라운 더블 수트를 입고 신부 옆에 선 웨딩 화보', position: '52% center'}
+  ].map((slide, index) => ({...slide, src: `./assets/hero-campaign-${index + 1}.webp`}));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const toggle = gallery.querySelector('[data-hero-toggle]');
   let index = 0;
@@ -43,6 +45,7 @@
       const image = images[offset];
       image.src = slide.src;
       image.alt = slide.alt;
+      image.style.objectPosition = slide.position;
       figure.querySelector('figcaption').textContent = `${String(position + 1).padStart(2, '0')} / ${slide.title.toUpperCase()}`;
       if (step && !motion.matches) {
         const from = bounds[1 - offset];
