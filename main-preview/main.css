@@ -33,8 +33,9 @@ body{margin:0;min-width:320px}
 .preview-hero-button-outline,.preview-hero-button-outline:hover{border:1px solid #ffffff;background:transparent;color:#ffffff}
 .editorial-home .booking{background:linear-gradient(#0009,#0009),url('./booking-rack.jpg') 65% 15%/cover no-repeat;color:#ffffff}
 .editorial-home .booking .section-description{color:#ffffff}
-.editorial-home .booking-links a{border-color:#ffffff}
-.editorial-home .booking-links a:hover{background:#ffffff;color:#111}
+.editorial-home .booking-links a{background:#000;color:#fff;border-color:#000000}
+.editorial-home .booking-links a:hover{background:#222;color:#fff}
+.editorial-home .booking-links a:first-child:hover{background:#eee;color:#000}
 .playback-controls{position:absolute;right:3.2vw;bottom:22px;z-index:2;display:flex;align-items:center;gap:12px}
 .motion-toggle{display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 12px;border:1px solid #ffffff50;border-radius:30px;background:#0004;font-size:12px}
 .motion-toggle span:first-child{font-size:16px}
