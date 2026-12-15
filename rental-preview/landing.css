@@ -77,9 +77,15 @@
 .rental-home .moment-grid .photo{height:auto;aspect-ratio:4/5}
 .rental-home .moment-grid .photo img{object-fit:contain;object-position:center}
 .rental-home .moment-grid figcaption{padding:18px 24px;font-size:10px;color:#666}
-.rental-home .moment-grid.is-slideshow{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.rental-home .moment-grid.is-slideshow::-webkit-scrollbar{display:none}
-.rental-home .moment-grid.is-slideshow figure{flex:0 0 calc((100% - 6px)/2);scroll-snap-align:start}
+.rental-home .film-frame{position:relative;padding:26px 0;background:#151515;overflow:hidden}
+.rental-home .film-frame:before,.rental-home .film-frame:after{content:'';position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,transparent 0 14px,#f5f5f5 14px 25px,transparent 25px 38px);pointer-events:none}
+.rental-home .film-frame:before{top:9px}.rental-home .film-frame:after{bottom:9px}
+.rental-home .moment-grid.is-film{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:none;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.rental-home .moment-grid.is-film::-webkit-scrollbar{display:none}
+.rental-home .moment-grid.is-film figure{flex:0 0 clamp(260px,30vw,420px);min-width:0;background:#151515}
+.rental-home .moment-grid.is-film figcaption{color:#ddd;font-size:10px;letter-spacing:.12em;padding:14px 12px}
+.rental-home .moment-grid.is-film .photo{background:#222}
+.rental-home .moment-grid.is-film .photo:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .rental-home .moments>.hero-controls{padding-inline:var(--gutter)}
 .rental-home .section-bottom{justify-content:center;padding-inline:24px}
 .rental-home .section-bottom>p{display:none}
@@ -184,7 +190,7 @@
  .rental-home .suit-grid figcaption strong{font-size:12px}
  .rental-home .suit-grid figcaption small{font-size:10px}
  .rental-home .look-number,.rental-home .suit-grid figcaption>span:last-child{display:none}
- .rental-home .moment-grid.is-slideshow figure{flex-basis:100%}
+ .rental-home .moment-grid.is-film figure{flex-basis:78vw}
  .rental-home .moment-grid .photo{aspect-ratio:4/5}
  .rental-home .size-section{grid-template-columns:1fr}
  .rental-home .fit-mark{min-height:0;height:430px;background-position:70% center}

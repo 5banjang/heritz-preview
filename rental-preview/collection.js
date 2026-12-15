@@ -1,6 +1,14 @@
 'use strict';
 
 const rentalSuits = [
+  { key: 'black-peaked', name: '블랙피크드', english: 'Black Peaked', image: '../assets/rental/black-peaked-1920.webp' },
+  { key: 'ivory', name: '아이보리', english: 'Ivory', image: '../assets/rental/ivory-1920.webp' },
+  { key: 'double-black', name: '더블랙', english: 'Double Black', image: '../assets/rental/double-black-1920.webp' },
+  { key: 'dark-navy', name: '다크네이비', english: 'Dark Navy', image: '../assets/rental/dark-navy-1920.webp' },
+  { key: 'charcoal', name: '차콜', english: 'Charcoal', image: '../assets/rental/charcoal-1920.webp' },
+  { key: 'montblanc', name: '몽블랑', english: 'Montblanc', image: '../assets/rental/montblanc-1920.webp' },
+  { key: 'double-choco', name: '더블초코', english: 'Double Choco', image: '../assets/rental/double-choco-1920.webp' },
+  { key: 'olive', name: '올리브', english: 'Olive', image: '../assets/rental/olive-1920.webp' },
   { key: 'black', name: '블랙 수트', english: 'Black Suit', image: '../assets/d3de3e589982b1e5ccf2ebcb0805fbb77098cc74.webp' },
   { key: 'blue-gray', name: '블루 그레이 수트', english: 'Blue Gray Suit', image: '../assets/54935bed96ed4558e53f724a0b84f08ceb30510a.webp' },
   { key: 'check', name: '체크 수트', english: 'Check Suit', image: '../assets/a84462cc22d711df29b998123e443d88c0749d75.webp' },
