@@ -17,7 +17,14 @@ test('desktop, menu and static pages link to tailoring without replacing ABOUT',
   assert.ok(app.includes("['ABOUT', sitePath('about/')]"));
   assert.ok(app.includes("['TAILORING', sitePath('tailoring/')]"));
   assert.match(app, /menu-navigation.*NAVIGATION\.map/);
-  for (const page of ['index.html', 'archive/index.html', 'event/index.html', 'store/index.html']) {
+  const home = await read('index.html');
+  assert.ok(home.includes('href="/about/">ABOUT</a>'));
+  assert.equal(home.split('href="/tailoring/">BESPOKE</a>').length - 1, 2);
+  for (const file of ['main.mjs', 'existing-home.mjs', 'store-map.mjs']) {
+    assert.ok(home.includes('src="/home/' + file + '"'));
+    assert.ok((await read('home/' + file)).length);
+  }
+  for (const page of ['archive/index.html', 'event/index.html', 'store/index.html']) {
     assert.match(await read(page), /href="(?:\.\.\/)?tailoring\/">TAILORING<\/a>/);
     assert.match(await read(page), /src="(?:\.\.\/)?app\.js\?v=[\w-]+"/);
   }
