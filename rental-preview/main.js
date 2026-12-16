@@ -15,19 +15,21 @@ document.querySelectorAll('dialog').forEach(dialog => {
   });
 });
 
-document.querySelectorAll('[data-enlarge]').forEach(button => {
-  button.addEventListener('click', () => {
-    const source = button.querySelector('img');
-    const photo = document.getElementById('enlarged-photo');
-    photo.src = source.src;
-    photo.alt = source.alt;
-    document.getElementById('photo-dialog').showModal();
-  });
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-enlarge]');
+  if (!button) return;
+  const source = button.querySelector('img');
+  const photo = document.getElementById('enlarged-photo');
+  photo.src = source.src;
+  photo.alt = source.alt;
+  document.getElementById('photo-title').textContent = button.dataset.enlarge || 'Heritz Moments';
+  document.getElementById('photo-dialog').showModal();
 });
 
-document.querySelectorAll('[data-grade]').forEach(button => {
+document.querySelectorAll('[data-grade]:not([data-filter])').forEach(button => {
   button.addEventListener('click', () => {
+    const dialog = document.getElementById('grade-dialog');
     document.getElementById('grade-title').textContent = button.dataset.grade + ' · 렌탈 등급 안내';
-    document.getElementById('grade-dialog').showModal();
+    dialog.showModal();
   });
 });

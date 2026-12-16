@@ -69,9 +69,6 @@
 .rental-home .collection-all{width:auto;align-self:center;margin-top:4px;min-width:200px}
 .rental-home .moments{padding-inline:0;background:#f5f5f5}
 .rental-home .moments .section-heading{padding:0 24px}
-.rental-home .moments .section-heading h2 br{display:none}
-.rental-home .moments .section-heading h2 em{font-style:normal}
-.rental-home .moments .section-heading h2 em:before{content:' '}
 .rental-home .moment-grid{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .rental-home .moment-grid figure{margin:0;gap:0}
 .rental-home .moment-grid .photo{height:auto;aspect-ratio:4/5}
@@ -105,10 +102,15 @@
 .rental-home .steps-grid p{font-size:13px;line-height:1.9}
 .rental-home .accessory-box{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:48px;width:100%;margin-top:64px;text-align:left}
 .rental-home .accessory-box img{display:block;width:100%;height:auto}
-.rental-home .accessory-box h3{font-size:28px;font-weight:600;line-height:1.5;letter-spacing:-.04em;margin:16px 0}
-.rental-home .accessory-box p:not(.eyebrow){font-size:14px;line-height:1.9;color:#666}
-.rental-home .accessory-box h4{margin:24px 0 12px;font-size:14px;font-weight:600}
-.rental-home .accessory-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:0;padding:0;list-style:none;font-size:14px;line-height:1.7}
+.rental-home .accessory-box>div{width:100%;max-width:780px;justify-self:center}
+.rental-home .accessory-box h3{font-size:clamp(26px,2.4vw,52px);font-weight:600;line-height:1.3;letter-spacing:-.045em;margin:16px 0 20px}
+.rental-home .accessory-box p:not(.eyebrow){font-size:clamp(15px,1vw,20px);line-height:1.8;color:#555;word-break:keep-all}
+.rental-home .accessory-box h4,.rental-home .accessory-items li{display:flex;align-items:baseline;justify-content:space-between}
+.rental-home .accessory-box h4{margin:clamp(32px,3.4vw,72px) 0 0;padding-bottom:14px;border-bottom:1px solid #222;font-size:clamp(17px,1.2vw,24px);font-weight:600}
+.rental-home .accessory-box h4 span{font-size:.8em;font-weight:500}
+.rental-home .accessory-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,64px);margin:0;padding:0;list-style:none;font-size:clamp(14px,1vw,19px)}
+.rental-home .accessory-items li{padding:clamp(12px,1vw,24px) 0;border-bottom:1px solid #ddd}
+.rental-home .accessory-items span{color:#666}
 .rental-home .accessory-section{background:#fff}
 .rental-home .accessory-section .accessory-box{margin-top:0}
 .rental-home .faq{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;padding:50px var(--gutter) 100px;background:#fff}
@@ -126,20 +128,9 @@
 .rental-home .event-section{padding:56px var(--gutter);background:#fff;gap:24px}
 .rental-home .event-section h2{font-size:21px;font-weight:600;line-height:1.5}
 .rental-home .event-section .button{width:auto;min-width:150px}
-.rental-home .site-bridge{align-items:center;text-align:center;gap:24px;padding:100px 24px;background:#111}
-.rental-home .site-bridge h2{font:500 clamp(28px,3.5vw,48px)/1.2 var(--serif);letter-spacing:-.02em}
-.rental-home .bridge-description{font-size:13px;color:#ccc}
-.rental-home .site-bridge .text-link{border-color:#777}
-.rental-home .rental-footer{display:flex;align-items:center;flex-wrap:wrap;gap:28px;padding:60px var(--gutter) 110px;background:#111;color:#fff}
-.rental-home .rental-footer strong{width:100%;font:500 clamp(28px,6vw,80px)/1 var(--serif);letter-spacing:-.04em}
-.rental-home .rental-footer p{margin-left:auto;color:#aaa}
-.rental-home .contact-dock{display:flex;flex-direction:row;width:auto;right:24px;bottom:24px;gap:6px}
-.rental-home .contact{min-height:44px;height:auto;padding:10px 18px;gap:0;border:1px solid #ddd;border-radius:100px;background:#fff;color:#111;box-shadow:none}
-.rental-home .contact.booking{background:#111;color:#fff;border-color:#111}
-.rental-home .contact .naver-icon,.rental-home .contact small,.rental-home .contact img{display:none}
-.rental-home .contact strong{font-size:11px;font-weight:500;line-height:20px}
-.rental-home .contact.talk{display:none}
-.rental-home .contact.kakao{display:flex}
+.rental-home .home-directions .eyebrow{font-size:12px;letter-spacing:.1em;line-height:1.7;color:inherit}
+.rental-home .directions-brand{font-family:var(--sans)}
+.rental-home .editorial-footer>p{margin:1em 0}
 .rental-home dialog{border-radius:0}
 .rental-home #menu-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(480px,100%);height:100%;max-height:100%;padding:32px;background:#f5f5f5}
 .rental-home .dialog-menu{margin-top:40px}
@@ -214,12 +205,6 @@
  .rental-home .event-section{padding:40px 24px;gap:24px;text-align:center}
  .rental-home .event-section h2{font-size:19px}
  .rental-home .event-section .button{align-self:center}
- .rental-home .site-bridge{padding:70px 24px}
- .rental-home .rental-footer{padding:40px 24px 96px;gap:20px;flex-direction:row}
- .rental-home .rental-footer strong{font-size:28px}
- .rental-home .rental-footer p{margin-left:0}
- .rental-home .contact-dock{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
- .rental-home .contact{padding:10px 16px}
 }
 @media(max-width:374px){
  .rental-home .header-tools>a{display:none}

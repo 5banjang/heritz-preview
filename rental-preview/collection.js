@@ -25,7 +25,20 @@ let momentIndex = 0;
 let viewerKind = 'moment';
 const momentButtons = [...document.querySelectorAll('[data-moment]')];
 
+const garment = suit && document.querySelector(`[data-suit="${suit.key}"] img`);
+const filters = document.querySelectorAll('.catalog-grades [data-filter]');
+filters.forEach(button => button.addEventListener('click', () => {
+  filters.forEach(filter => {
+    filter.setAttribute('aria-pressed', String(filter === button));
+    filter.classList.toggle('outline', filter !== button);
+  });
+  document.querySelectorAll('.catalog-grid .catalog-card').forEach(card => {
+    card.hidden = button.dataset.filter !== 'all' && card.dataset.line !== button.dataset.filter;
+  });
+}));
+
 function garmentMarkup() {
+  if (garment) return garment.outerHTML;
   return `<div class="garment-pending"><span>${suit.english.toUpperCase()}</span><div><strong>의상 단독컷</strong><small>마네킹 촬영본 준비 중</small></div><p>실제 대여 의상 사진이 들어갈 자리입니다.<br>현재 모델컷을 의상 단독컷으로 대체하지 않습니다.</p></div>`;
 }
 
@@ -79,8 +92,8 @@ if (suit && document.querySelector('.catalog-grades')) {
     <div class="mobile-detail-title"><h1>${suit.name}</h1><p>${suit.english.toUpperCase()}</p></div>
     <div class="detail-heading"><p class="eyebrow">RENTAL COLLECTION</p><h1>${suit.english}</h1><h2>${suit.name}</h2><p>모델이 입은 분위기와<br>실제 의상 단독컷을 함께 살펴보세요.</p></div>
     <div class="detail-tabs" aria-label="사진 종류"><button class="button outline" data-photo-mode="model" aria-pressed="true">모델 착용</button><button class="button outline" data-photo-mode="garment" aria-pressed="false">의상만 보기</button></div>
-    <div class="detail-photo-panel"><button class="detail-photo" type="button" aria-label="${suit.name} 모델 착용컷 크게 보기">${photoMarkup()}</button><div class="mobile-photo-controls"><button data-photo-step aria-label="이전 사진">‹</button><span aria-live="polite">모델 착용컷 · 01 / 02</span><button data-photo-step aria-label="다음 사진">›</button></div><div class="detail-thumbs"><button data-photo-mode="model" aria-pressed="true"><img src="${suit.image}" alt="${suit.name} 모델 착용 썸네일"><span>모델 착용</span></button><button data-photo-mode="garment" aria-pressed="false"><span class="thumb-pending">의상<br>촬영 예정</span><span>의상 단독</span></button><p>같은 라인의<br>사진을 선택하세요.</p></div></div>
-    <div class="detail-info"><p class="detail-counter" aria-live="polite">01 / 02 · 모델 착용컷</p><hr><p>해당 라인의 실제 의상은 촬영 후 연결됩니다.<br>정확한 사이즈·대여 일정은 상담에서 확인합니다.</p><p class="screen-hint">모바일에서는 의상 사진을 화면 가득 열고<br>얼굴 아래에 대어 색감과 분위기를 비교해 보세요.</p><a class="button detail-booking" href="https://naver.me/G7ZOAG1j" target="_blank" rel="noopener">N &nbsp; 이 라인 피팅 예약하기 &nbsp; ↗</a><nav class="line-navigation" aria-label="다른 수트"><a class="button outline" href="./collection.html?item=${previous.key}">← 이전 라인</a><a class="button outline" href="./collection.html?item=${next.key}">다음 라인 →</a></nav></div>
+    <div class="detail-photo-panel"><button class="detail-photo" type="button" aria-label="${suit.name} 모델 착용컷 크게 보기">${photoMarkup()}</button><div class="mobile-photo-controls"><button data-photo-step aria-label="이전 사진">‹</button><span aria-live="polite">모델 착용컷 · 01 / 02</span><button data-photo-step aria-label="다음 사진">›</button></div><div class="detail-thumbs"><button data-photo-mode="model" aria-pressed="true"><img src="${suit.image}" alt="${suit.name} 모델 착용 썸네일"><span>모델 착용</span></button><button data-photo-mode="garment" aria-pressed="false">${garment ? garmentMarkup() : '<span class="thumb-pending">의상<br>촬영 예정</span>'}<span>의상 단독</span></button><p>같은 라인의<br>사진을 선택하세요.</p></div></div>
+    <div class="detail-info"><p class="detail-counter" aria-live="polite">01 / 02 · 모델 착용컷</p><hr><p>${garment ? '' : '해당 라인의 실제 의상은 촬영 후 연결됩니다.<br>'}정확한 사이즈·대여 일정은 상담에서 확인합니다.</p><p class="screen-hint">모바일에서는 의상 사진을 화면 가득 열고<br>얼굴 아래에 대어 색감과 분위기를 비교해 보세요.</p><a class="button detail-booking" href="https://naver.me/G7ZOAG1j" target="_blank" rel="noopener">N &nbsp; 이 라인 피팅 예약하기 &nbsp; ↗</a><nav class="line-navigation" aria-label="다른 수트"><a class="button outline" href="./collection.html?item=${previous.key}">← 이전 라인</a><a class="button outline" href="./collection.html?item=${next.key}">다음 라인 →</a></nav></div>
   </div></section><footer class="detail-footer"><span>HERITZ TAILOR / RENTAL</span><a href="./">메인으로 ↑</a></footer>`;
   document.querySelectorAll('[data-photo-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.photoMode)));
   document.querySelectorAll('[data-photo-step]').forEach(button => button.addEventListener('click', () => setMode(mode === 'model' ? 'garment' : 'model')));
