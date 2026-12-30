@@ -182,7 +182,7 @@ function packageCard(kind) {
 }
 
 const EVENT_POSTS=[
- {id:1,title:'[진행중] 9월~12월 후기 이벤트',date:'2026.10.20',thumbSize:800,detailWidth:1366,detailHeight:4096},
+ {id:5,title:'[진행 중] 헤리츠테일러 1,2월 포토 리뷰 이벤트',date:'2026.12.30',thumbSize:2251,detailWidth:3544,detailHeight:10630,detailVersion:'photo-review-20261230'},
  {id:2,title:'[결혼준비ZERO프로젝트] 파트너쉽 모집',date:'2026.10.19',thumbSize:800,detailWidth:1600,detailHeight:3115},
  {id:3,title:'[진행중] 웨딩 스냅 이벤트',date:'2026.10.18',thumbSize:800,detailWidth:2250,detailHeight:4792},
  {id:4,title:'[진행중] 청담점 지인소개 이벤트',date:'2026.10.17',thumbSize:800,detailWidth:1080,detailHeight:2210,detailVersion:'referral-20261222'}
